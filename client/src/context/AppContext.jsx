@@ -12,6 +12,7 @@ export const AppProvider = ({ children })=>{
 
     const [isAdmin, setIsAdmin] = useState(false)
     const [shows, setShows] = useState([])
+    const [showsLoading, setShowsLoading] = useState(true)
     const [favoriteMovies, setFavoriteMovies] = useState([])
 
     const image_base_url = import.meta.env.VITE_TMDB_IMAGE_BASE_URL;
@@ -45,6 +46,8 @@ export const AppProvider = ({ children })=>{
             }
         } catch (error) {
             console.error(error)
+        } finally {
+            setShowsLoading(false)
         }
     }
 
@@ -76,7 +79,7 @@ export const AppProvider = ({ children })=>{
     const value = {
         axios,
         fetchIsAdmin,
-        user, getToken, navigate, isAdmin, shows, 
+        user, getToken, navigate, isAdmin, shows, showsLoading,
         favoriteMovies, fetchFavoriteMovies, image_base_url
     }
 
